@@ -152,6 +152,7 @@
                 id="input-nama"
                 name="nama"
                 required
+                oninput="document.getElementById('err-nama').classList.add('hidden')"
                 placeholder="Contoh: Budi Santoso"
                 class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-stone-50/50 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-epicure-rose focus:border-epicure-rose focus:bg-white transition"
               />
@@ -168,6 +169,7 @@
                 id="input-media"
                 name="media"
                 required
+                oninput="document.getElementById('err-media').classList.add('hidden')"
                 placeholder="Contoh: Tribun Jateng / Kompas"
                 class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-stone-50/50 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-epicure-rose focus:border-epicure-rose focus:bg-white transition"
               />
@@ -242,31 +244,37 @@
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-epicure-sand text-epicure-dark font-serif font-bold text-sm flex items-center justify-center shrink-0">4</span>
             <div>
-              <h3 class="font-serif text-lg font-semibold text-epicure-dark">Catatan Khusus <span class="text-xs font-sans font-normal text-stone-400">(Opsional)</span></h3>
-              <p class="text-xs sm:text-sm text-stone-500">Info alergi makanan, tidak pedas, sambal dipisah, dll.</p>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-epicure-dark">
+                Catatan Khusus <span class="text-xs font-sans font-normal text-stone-400">(Opsional)</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-500">Alergi makanan, tingkat kepedasan, sambal dipisah, kurang es, dll.</p>
             </div>
           </div>
 
           <textarea
             id="input-catatan"
-            rows="2"
-            placeholder="Contoh: Sambal dipisah, alergi kacang, atau tanpa bawang..."
+            name="catatan"
+            rows="3"
+            placeholder="Contoh: Sambal dipisah, less sugar, tidak pakai daun bawang..."
             class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-stone-50/50 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-epicure-rose focus:border-epicure-rose focus:bg-white transition resize-none"
           ></textarea>
-        </div>
 
-        <!-- Tombol Submit Inline -->
-        <div class="flex justify-end">
-          <button
-            type="submit"
-            id="btn-submit-inline"
-            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-epicure-dark hover:bg-epicure-forest text-epicure-cream font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2.5"
-          >
-            <span>Kirim Pilihan Menu</span>
-            <svg class="w-5 h-5 text-epicure-roseLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </button>
+          <!-- Tombol Submit Utama (Inline) -->
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-stone-500">
+              Pastikan pilihan <strong>1 Maincourse</strong> &amp; <strong>1 Drink</strong> sudah sesuai sebelum dikirim.
+            </p>
+            <button
+              type="submit"
+              id="btn-submit-inline"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-epicure-dark hover:bg-epicure-forest text-epicure-cream text-sm font-semibold shadow-md transition flex items-center justify-center gap-2 disabled:opacity-60"
+            >
+              <span>Kirim Pilihan Menu</span>
+              <svg class="w-5 h-5 text-epicure-roseLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
         </div>
       </form>
 
@@ -331,21 +339,22 @@
     <!-- =================================================================== -->
     <section id="view-recap" class="hidden space-y-6">
 
-      <!-- Header Panel Panitia + Status Koneksi Google Sheets -->
+      <!-- Header Panel Panitia + Status Koneksi Google Sheets Realtime -->
       <div class="bg-epicure-dark text-epicure-cream rounded-3xl p-5 sm:p-7 shadow-lg border border-epicure-rose/25 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-epicure-rose/20 text-epicure-roseLight">
               Panel Panitia
             </span>
-            <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-              Mode Sesi Lokal (Belum terhubung Spreadsheet)
+            <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Menghubungkan ke Google Sheets...
             </span>
+            <span id="last-sync-text" class="text-[11px] text-epicure-cream/60"></span>
           </div>
           <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Rekap Pesanan &amp; Distribusi Resto</h2>
           <p class="text-xs sm:text-sm text-epicure-cream/70">
-            Pantau jumlah porsi per menu, ekspor ke CSV/Excel, sinkronkan ke Google Sheets, atau kirim langsung ke Epicure Restaurant.
+            Data tersinkron otomatis secara realtime dari Google Sheets. Pantau porsi, ekspor CSV, atau kirim langsung ke Epicure Restaurant.
           </p>
         </div>
 
@@ -355,12 +364,12 @@
             type="button"
             id="btn-sync-sheet"
             onclick="refreshFromGoogleSheet(false)"
-            class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2"
+            class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2 disabled:opacity-60"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="sync-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
-            Sinkronkan
+            <span id="sync-btn-label">Sinkronkan</span>
           </button>
 
           <button
@@ -514,8 +523,9 @@
 
             <button
               type="button"
+              id="btn-clear-local"
               onclick="askClearAllDemo()"
-              class="px-3 py-2 rounded-xl text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition"
+              class="hidden px-3 py-2 rounded-xl text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition"
             >
               Bersihkan Daftar
             </button>
@@ -559,8 +569,8 @@
       <button
         type="button"
         id="btn-submit-sticky"
-        onclick="document.getElementById('order-form').requestSubmit()"
-        class="px-5 sm:px-6 py-3 rounded-xl bg-epicure-dark hover:bg-epicure-forest text-epicure-cream text-xs sm:text-sm font-semibold shadow-md transition flex items-center gap-2 shrink-0"
+        onclick="triggerOrderSubmit()"
+        class="px-5 sm:px-6 py-3 rounded-xl bg-epicure-dark hover:bg-epicure-forest text-epicure-cream text-xs sm:text-sm font-semibold shadow-md transition flex items-center gap-2 shrink-0 disabled:opacity-60"
       >
         <span>Kirim Pesanan</span>
         <svg class="w-4 h-4 text-epicure-roseLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -597,6 +607,7 @@
               inputmode="numeric"
               autocomplete="off"
               placeholder="••••"
+              oninput="document.getElementById('err-pin').classList.add('hidden')"
               class="w-full px-12 py-3.5 rounded-2xl border border-stone-300 bg-stone-50 text-center text-2xl font-bold tracking-[0.45em] text-epicure-dark placeholder-stone-300 focus:outline-none focus:ring-2 focus:ring-epicure-rose focus:border-epicure-rose focus:bg-white transition"
             />
             <!-- Tombol Lihat / Sembunyikan PIN -->
@@ -673,7 +684,7 @@
             <input
               type="url"
               id="input-script-url"
-              placeholder="https://script.google.com/macros/s/AKfycbyq8MfsZFqVylChmcuit2DYq8P4kjnkLg_WBxw61MTqsxjyCAh_waKONof1C3D20VtGuw/exec"
+              placeholder="https://script.google.com/macros/s/.../exec"
               class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-epicure-rose"
             />
             <button
@@ -757,16 +768,16 @@
   <script>
     /**
      * =========================================================================
-     * KONFIGURASI UTAMA (EDIT SEBELUM UPLOAD KE GITHUB PAGES)
+     * KONFIGURASI UTAMA (TERHUBUNG KE GOOGLE SHEETS PRODUCTION)
      * =========================================================================
-     * 1. GOOGLE_SCRIPT_URL: Tempel URL Web App Google Apps Script Anda di sini.
-     *    Jika kosong (""), aplikasi berjalan dalam Mode Sesi Lokal dengan
-     *    ekspor CSV & WhatsApp tetap aktif penuh.
-     * 2. ADMIN_PIN: Ubah kode PIN untuk melindungi tab Rekap Panitia.
+     * 1. GOOGLE_SCRIPT_URL: Endpoint Google Apps Script Web App aktif.
+     * 2. ADMIN_PIN: Kode PIN pelindung tab Rekap Panitia.
+     * 3. REALTIME_SYNC_INTERVAL_MS: Jeda auto-refresh data saat tab Rekap aktif.
      */
-    let GOOGLE_SCRIPT_URL = "";
+    let GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyq8MfsZFqVylChmcuit2DYq8P4kjnkLg_WBxw61MTqsxjyCAh_waKONof1C3D20VtGuw/exec";
     const ADMIN_PIN = "2026";
     const SESSION_PIN_KEY = "tms_sky_terrace_admin_unlocked";
+    const REALTIME_SYNC_INTERVAL_MS = 15000;
 
     // Informasi Acara & Restoran (Sesuai Poster Sky Terrace Package)
     const EVENT_CONFIG = {
@@ -780,18 +791,18 @@
 
     // Daftar 12 Maincourse (Persis sesuai revisi poster terbaru)
     const MAINCOURSE_MENU = [
-      { id: "mc-1",  name: "Nasi Campur Ubud Special",    category: "Indonesian",  desc: "Nasi hangat dengan aneka lauk khas Bali & sambal." },
-      { id: "mc-2",  name: "Nasi Sate Merah",             category: "Indonesian",  desc: "Sate ayam bumbu merah khas dengan nasi putih." },
-      { id: "mc-3",  name: "Grill Chicken Sambal Matah",  category: "Indonesian",  desc: "Ayam panggang gurih dengan sambal matah segar." },
+      { id: "mc-1",  name: "Nasi Campur Ubud Special",    category: "Indonesian",   desc: "Nasi hangat dengan aneka lauk khas Bali & sambal." },
+      { id: "mc-2",  name: "Nasi Sate Merah",             category: "Indonesian",   desc: "Sate ayam bumbu merah khas dengan nasi putih." },
+      { id: "mc-3",  name: "Grill Chicken Sambal Matah",  category: "Indonesian",   desc: "Ayam panggang gurih dengan sambal matah segar." },
       { id: "mc-4",  name: "Butter Rice Peri Peri Chicken", category: "Rice & Grill", desc: "Nasi mentega harum dengan ayam panggang peri-peri." },
       { id: "mc-5",  name: "Butter Rice Chicken De Paris", category: "Rice & Grill", desc: "Nasi mentega lembut dengan saus ayam khas Paris." },
-      { id: "mc-6",  name: "Chicken Woku",                category: "Indonesian",  desc: "Ayam masak bumbu woku rempah kaya rasa." },
-      { id: "mc-7",  name: "Nasi Goreng Sambal Terasi",   category: "Fried Rice",  desc: "Nasi goreng spesial beraroma sambal terasi." },
-      { id: "mc-8",  name: "Nasi Goreng Sambal Idjo",     category: "Fried Rice",  desc: "Nasi goreng gurih dengan sambal cabe hijau." },
-      { id: "mc-9",  name: "Soto Betawi Daging Oseng",    category: "Signature",   desc: "Kuah soto Betawi gurih dengan daging oseng empuk." },
-      { id: "mc-10", name: "Fettuccini Carbonara",        category: "Pasta",       desc: "Pasta fettuccini dengan saus krim keju lembut." },
-      { id: "mc-11", name: "Nori Aglio Olio Fettuccini",  category: "Pasta",       desc: "Fettuccini tumis bawang putih dengan taburan nori." },
-      { id: "mc-12", name: "Crispy Chicken Hot Plate",    category: "Hot Plate",   desc: "Ayam renyah disajikan hangat di atas hot plate." }
+      { id: "mc-6",  name: "Chicken Woku",                category: "Indonesian",   desc: "Ayam masak bumbu woku rempah kaya rasa." },
+      { id: "mc-7",  name: "Nasi Goreng Sambal Terasi",   category: "Fried Rice",   desc: "Nasi goreng spesial beraroma sambal terasi." },
+      { id: "mc-8",  name: "Nasi Goreng Sambal Idjo",     category: "Fried Rice",   desc: "Nasi goreng gurih dengan sambal cabe hijau." },
+      { id: "mc-9",  name: "Soto Betawi Daging Oseng",    category: "Signature",    desc: "Kuah soto Betawi gurih dengan daging oseng empuk." },
+      { id: "mc-10", name: "Fettuccini Carbonara",        category: "Pasta",        desc: "Pasta fettuccini dengan saus krim keju lembut." },
+      { id: "mc-11", name: "Nori Aglio Olio Fettuccini",  category: "Pasta",        desc: "Fettuccini tumis bawang putih dengan taburan nori." },
+      { id: "mc-12", name: "Crispy Chicken Hot Plate",    category: "Hot Plate",    desc: "Ayam renyah disajikan hangat di atas hot plate." }
     ];
 
     // Daftar 5 Minuman (Mendukung pilihan suhu Ice / Hot agar akurat untuk dapur)
@@ -881,43 +892,16 @@ function doPost(e) {
       selectedDrinkTemp: "Ice",
       latestOrder: null,
       isSubmitting: false,
+      isSyncing: false,
+      hasLoadedCloud: false,
+      lastSyncTime: null,
+      realtimeTimer: null,
       isAdminUnlocked: false,
       pinFailCount: 0,
       pinLockUntil: 0,
       confirmCallback: null,
-      // Data contoh awal agar Panitia langsung melihat tampilan rekap & ekspor
-      orders: [
-        {
-          id: "TMS-DEMO-1",
-          timestamp: "30/11/2026 18.15",
-          nama: "Rina Wulandari",
-          media: "Kompas.com",
-          whatsapp: "081234567890",
-          maincourse: "Soto Betawi Daging Oseng",
-          drink: "Ice Lemon Tea",
-          catatan: "Sambal dipisah ya"
-        },
-        {
-          id: "TMS-DEMO-2",
-          timestamp: "30/11/2026 18.22",
-          nama: "Dimas Pratama",
-          media: "Tribun Jateng",
-          whatsapp: "081398765432",
-          maincourse: "Nasi Campur Ubud Special",
-          drink: "Hot Cinnamon Ginger",
-          catatan: "-"
-        },
-        {
-          id: "TMS-DEMO-3",
-          timestamp: "30/11/2026 18.30",
-          nama: "Ayu Lestari",
-          media: "DetikJateng",
-          whatsapp: "085712345678",
-          maincourse: "Soto Betawi Daging Oseng",
-          drink: "Infused Water",
-          catatan: "Tanpa daun bawang"
-        }
-      ]
+      // Kosong saat awal agar hanya menampilkan data realtime dari Spreadsheet
+      orders: []
     };
 
     // =========================================================================
@@ -955,10 +939,17 @@ function doPost(e) {
         updateStickySummary();
         renderRecap();
 
-        // Jika URL Google Sheets sudah diisi permanen, langsung tarik data terbaru
+        // Tarik data terbaru dari Google Sheets segera saat aplikasi dibuka
         if (GOOGLE_SCRIPT_URL) {
           refreshFromGoogleSheet(true);
         }
+
+        // Sinkronisasi otomatis saat pengguna kembali ke tab browser di HP/Desktop
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && GOOGLE_SCRIPT_URL && state.activeView === "recap" && state.isAdminUnlocked) {
+            refreshFromGoogleSheet(true);
+          }
+        });
 
         // Tutup modal dengan tombol Escape
         document.addEventListener("keydown", (e) => {
@@ -1197,6 +1188,7 @@ function doPost(e) {
       const stickyBar = document.getElementById("sticky-order-bar");
 
       if (viewName === "order") {
+        stopRealtimeSync();
         viewOrder.classList.remove("hidden");
         viewRecap.classList.add("hidden");
 
@@ -1214,6 +1206,10 @@ function doPost(e) {
         tabOrder.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-epicure-cream/80 hover:text-white";
 
         renderRecap();
+        if (GOOGLE_SCRIPT_URL) {
+          refreshFromGoogleSheet(true);
+          startRealtimeSync();
+        }
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1221,13 +1217,13 @@ function doPost(e) {
     function openPinModal() {
       const modal = document.getElementById("pin-modal");
       const input = document.getElementById("input-admin-pin");
-      const err = document.getElementById("err-pin");
+      const errEl = document.getElementById("err-pin");
 
       input.value = "";
       input.type = "password";
       document.getElementById("pin-eye-open").classList.remove("hidden");
       document.getElementById("pin-eye-closed").classList.add("hidden");
-      err.classList.add("hidden");
+      errEl.classList.add("hidden");
 
       modal.classList.remove("hidden");
       setTimeout(() => input.focus(), 60);
@@ -1257,14 +1253,14 @@ function doPost(e) {
     function handlePinSubmit(event) {
       event.preventDefault();
       const input = document.getElementById("input-admin-pin");
-      const err = document.getElementById("err-pin");
+      const errEl = document.getElementById("err-pin");
       const now = Date.now();
 
-      // Perlindungan jeda singkat jika salah PIN 5 kali berturut-turut
-      if (state.pinLockUntil > now) {
+      // Jeda keamanan bila salah 5 kali berturut-turut
+      if (now < state.pinLockUntil) {
         const sisaDetik = Math.ceil((state.pinLockUntil - now) / 1000);
-        err.textContent = `Terlalu banyak percobaan. Coba lagi dalam ${sisaDetik} detik.`;
-        err.classList.remove("hidden");
+        errEl.textContent = `Terlalu banyak percobaan. Coba lagi dalam ${sisaDetik} detik.`;
+        errEl.classList.remove("hidden");
         return;
       }
 
@@ -1277,26 +1273,44 @@ function doPost(e) {
           sessionStorage.setItem(SESSION_PIN_KEY, "1");
         } catch (_) {}
 
-        updateAdminLockUI();
         closePinModal();
-        showToast("Akses Rekap Panitia berhasil dibuka.", "success");
+        updateAdminLockUI();
+        showToast("Akses Rekap Panitia terbuka.", "success");
         switchView("recap");
       } else {
         state.pinFailCount += 1;
         if (state.pinFailCount >= 5) {
           state.pinLockUntil = Date.now() + 15000;
           state.pinFailCount = 0;
-          err.textContent = "Salah PIN 5 kali. Tunggu 15 detik sebelum mencoba lagi.";
+          errEl.textContent = "Salah 5 kali berturut-turut. Tunggu 15 detik sebelum mencoba lagi.";
         } else {
-          err.textContent = "PIN tidak sesuai. Silakan coba lagi.";
+          errEl.textContent = "PIN tidak sesuai. Silakan coba lagi.";
         }
-        err.classList.remove("hidden");
+        errEl.classList.remove("hidden");
         input.value = "";
         input.focus();
       }
     }
 
+    function startRealtimeSync() {
+      stopRealtimeSync();
+      if (!GOOGLE_SCRIPT_URL) return;
+      state.realtimeTimer = setInterval(() => {
+        if (!document.hidden && state.activeView === "recap" && state.isAdminUnlocked && !state.isSyncing) {
+          refreshFromGoogleSheet(true);
+        }
+      }, REALTIME_SYNC_INTERVAL_MS);
+    }
+
+    function stopRealtimeSync() {
+      if (state.realtimeTimer) {
+        clearInterval(state.realtimeTimer);
+        state.realtimeTimer = null;
+      }
+    }
+
     function lockAdminPanel() {
+      stopRealtimeSync();
       state.isAdminUnlocked = false;
       try {
         sessionStorage.removeItem(SESSION_PIN_KEY);
@@ -1320,8 +1334,17 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // SUBMIT PESANAN (Validasi -> Simpan Lokal / Kirim ke Google Sheets)
+    // SUBMIT PESANAN (Validasi -> Kirim ke Google Sheets Realtime)
     // =========================================================================
+    function triggerOrderSubmit() {
+      const form = document.getElementById("order-form");
+      if (typeof form.requestSubmit === "function") {
+        form.requestSubmit();
+      } else {
+        document.getElementById("btn-submit-inline").click();
+      }
+    }
+
     async function handleOrderSubmit(event) {
       event.preventDefault();
       if (state.isSubmitting) return;
@@ -1378,7 +1401,7 @@ function doPost(e) {
       });
 
       const newOrder = {
-        id: "TMS-" + Date.now().toString().slice(-6),
+        id: "TMS-" + Date.now().toString().slice(-6) + "-" + Math.floor(10 + Math.random() * 90),
         timestamp,
         nama,
         media,
@@ -1395,13 +1418,25 @@ function doPost(e) {
         if (GOOGLE_SCRIPT_URL) {
           const response = await fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
+            redirect: "follow",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(newOrder)
           });
           if (!response.ok) {
-            throw new Error("Respon server Google Sheets tidak valid.");
+            throw new Error("Respon server Google Sheets tidak valid (HTTP " + response.status + ").");
           }
-          showToast("Pesanan berhasil masuk ke Google Sheets!", "success");
+          // Verifikasi payload JSON dari Apps Script bila tersedia
+          try {
+            const resJson = await response.json();
+            if (resJson && resJson.status && resJson.status !== "success") {
+              throw new Error(resJson.message || "Gagal menyimpan ke Spreadsheet.");
+            }
+          } catch (parseErr) {
+            if (!(parseErr instanceof SyntaxError)) {
+              throw parseErr;
+            }
+          }
+          showToast("Pesanan berhasil tersimpan ke Google Sheets!", "success");
         } else {
           showToast("Pesanan berhasil dicatat di daftar rekap!", "success");
         }
@@ -1420,9 +1455,14 @@ function doPost(e) {
 
         renderRecap();
         window.scrollTo({ top: 0, behavior: "smooth" });
+
+        // Sinkronisasi ulang diam-diam agar data tetap konsisten dengan Spreadsheet
+        if (GOOGLE_SCRIPT_URL) {
+          refreshFromGoogleSheet(true);
+        }
       } catch (err) {
         console.error("Gagal mengirim pesanan:", err);
-        showToast("Gagal terhubung ke Google Sheets. Periksa URL Web App atau koneksi internet.", "error");
+        showToast("Gagal terhubung ke Google Sheets. Periksa koneksi internet Anda lalu coba lagi.", "error");
       } finally {
         state.isSubmitting = false;
         setSubmitLoading(false);
@@ -1444,6 +1484,9 @@ function doPost(e) {
 
     function resetOrderForm() {
       document.getElementById("order-form").reset();
+      ["err-nama", "err-media", "err-maincourse", "err-drink"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
       state.selectedMainId = null;
       state.selectedDrinkId = null;
       state.selectedDrinkTemp = "Ice";
@@ -1507,7 +1550,9 @@ function doPost(e) {
 
       document.getElementById("summary-main-total").textContent = `${totalPax} porsi`;
       const mainListEl = document.getElementById("summary-main-list");
-      if (sortedMains.length === 0) {
+      if (state.isSyncing && !state.hasLoadedCloud && totalPax === 0) {
+        mainListEl.innerHTML = `<p class="text-sm text-stone-400 italic py-4 text-center animate-pulse">Memuat data realtime dari Google Sheets...</p>`;
+      } else if (sortedMains.length === 0) {
         mainListEl.innerHTML = `<p class="text-sm text-stone-400 italic py-4 text-center">Belum ada pesanan masuk.</p>`;
       } else {
         mainListEl.innerHTML = sortedMains.map(([name, count]) => {
@@ -1528,7 +1573,9 @@ function doPost(e) {
 
       document.getElementById("summary-drink-total").textContent = `${totalPax} gelas`;
       const drinkListEl = document.getElementById("summary-drink-list");
-      if (sortedDrinks.length === 0) {
+      if (state.isSyncing && !state.hasLoadedCloud && totalPax === 0) {
+        drinkListEl.innerHTML = `<p class="text-sm text-stone-400 italic py-4 text-center animate-pulse">Memuat data realtime dari Google Sheets...</p>`;
+      } else if (sortedDrinks.length === 0) {
         drinkListEl.innerHTML = `<p class="text-sm text-stone-400 italic py-4 text-center">Belum ada pesanan masuk.</p>`;
       } else {
         drinkListEl.innerHTML = sortedDrinks.map(([name, count]) => {
@@ -1557,7 +1604,15 @@ function doPost(e) {
       });
 
       const tbody = document.getElementById("orders-table-body");
-      if (filteredOrders.length === 0) {
+      if (state.isSyncing && !state.hasLoadedCloud && orders.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-10 text-center text-stone-400 text-sm animate-pulse">
+              Mengambil data pesanan terbaru dari Google Sheets...
+            </td>
+          </tr>
+        `;
+      } else if (filteredOrders.length === 0) {
         tbody.innerHTML = `
           <tr>
             <td colspan="6" class="py-10 text-center text-stone-400 text-sm">
@@ -1584,7 +1639,7 @@ function doPost(e) {
             <td class="py-3.5 px-4 text-right">
               <button
                 type="button"
-                onclick="askDeleteOrder('${o.id}', '${escapeHtml(o.nama).replace(/'/g, "\\'")}')"
+                onclick="askDeleteOrder('${escapeHtml(o.id)}')"
                 class="p-2 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition"
                 title="Hapus pesanan"
               >
@@ -1601,25 +1656,35 @@ function doPost(e) {
     // =========================================================================
     // HAPUS DATA DENGAN MODAL KONFIRMASI CUSTOM
     // =========================================================================
-    function askDeleteOrder(id, nama) {
+    function askDeleteOrder(id) {
+      const target = state.orders.find(o => String(o.id) === String(id));
+      const nama = target ? target.nama : "pesanan ini";
+
       openConfirmModal(
         "Hapus Pesanan?",
-        `Pesanan atas nama "${nama}" akan dihapus dari daftar rekap.`,
+        `Pesanan atas nama "${nama}" akan dihapus permanen dari daftar rekap dan Google Sheets.`,
         async () => {
           if (GOOGLE_SCRIPT_URL) {
             try {
-              await fetch(GOOGLE_SCRIPT_URL, {
+              const res = await fetch(GOOGLE_SCRIPT_URL, {
                 method: "POST",
+                redirect: "follow",
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify({ action: "delete", id })
               });
+              if (!res.ok) throw new Error("HTTP " + res.status);
             } catch (err) {
               console.error("Gagal menghapus di Google Sheets:", err);
+              showToast("Gagal menghapus dari Google Sheets. Periksa koneksi lalu coba lagi.", "error");
+              return;
             }
           }
-          state.orders = state.orders.filter(o => o.id !== id);
+          state.orders = state.orders.filter(o => String(o.id) !== String(id));
           renderRecap();
           showToast(`Pesanan ${nama} telah dihapus.`, "info");
+          if (GOOGLE_SCRIPT_URL) {
+            refreshFromGoogleSheet(true);
+          }
         }
       );
     }
@@ -1707,8 +1772,8 @@ function doPost(e) {
       const specialNotes = [];
 
       orders.forEach(o => {
-        mainCounts[o.maincourse] = (mainCounts[o.maincourse] || 0) + 1;
-        drinkCounts[o.drink] = (drinkCounts[o.drink] || 0) + 1;
+        if (o.maincourse) mainCounts[o.maincourse] = (mainCounts[o.maincourse] || 0) + 1;
+        if (o.drink) drinkCounts[o.drink] = (drinkCounts[o.drink] || 0) + 1;
         if (o.catatan && o.catatan !== "-") {
           specialNotes.push(`- ${o.nama} (${o.maincourse}): ${o.catatan}`);
         }
@@ -1772,7 +1837,8 @@ function doPost(e) {
       const urlVal = document.getElementById("input-script-url").value.trim();
       if (!urlVal) {
         GOOGLE_SCRIPT_URL = "";
-        updateSyncBadge();
+        stopRealtimeSync();
+        updateSyncBadge(false);
         showToast("Koneksi Google Sheets dilepas (kembali ke Mode Lokal).", "info");
         return;
       }
@@ -1782,22 +1848,40 @@ function doPost(e) {
       }
 
       GOOGLE_SCRIPT_URL = urlVal;
+      state.hasLoadedCloud = false;
       updateSyncBadge();
       const ok = await refreshFromGoogleSheet(false);
       if (ok) {
+        if (state.activeView === "recap") startRealtimeSync();
         closeSetupModal();
       }
     }
 
     async function refreshFromGoogleSheet(silent = false) {
-      if (!GOOGLE_SCRIPT_URL) return false;
+      if (!GOOGLE_SCRIPT_URL || state.isSyncing) return false;
+      state.isSyncing = true;
+      setSyncLoading(true);
+      if (!state.hasLoadedCloud) renderRecap();
+
       try {
-        if (!silent) showToast("Menghubungkan ke Google Sheets...", "info");
-        const res = await fetch(GOOGLE_SCRIPT_URL);
+        if (!silent) showToast("Mengambil data realtime dari Google Sheets...", "info");
+        // Cache-busting query parameter agar browser HP selalu mengambil data terbaru
+        const separator = GOOGLE_SCRIPT_URL.includes("?") ? "&" : "?";
+        const freshUrl = `${GOOGLE_SCRIPT_URL}${separator}_ts=${Date.now()}`;
+
+        const res = await fetch(freshUrl, {
+          method: "GET",
+          cache: "no-store",
+          redirect: "follow"
+        });
         if (!res.ok) throw new Error("HTTP Error " + res.status);
         const json = await res.json();
         if (json.status === "success" && Array.isArray(json.data)) {
-          state.orders = json.data.reverse();
+          state.orders = json.data.slice().reverse();
+          state.hasLoadedCloud = true;
+          state.lastSyncTime = new Date().toLocaleTimeString("id-ID", {
+            hour: "2-digit", minute: "2-digit", second: "2-digit"
+          });
           renderRecap();
           updateSyncBadge(true);
           if (!silent) showToast(`Berhasil sinkron ${state.orders.length} data dari Google Sheets!`, "success");
@@ -1806,23 +1890,55 @@ function doPost(e) {
         throw new Error("Format respon tidak dikenali.");
       } catch (err) {
         console.error("Gagal fetch Google Sheets:", err);
-        if (!silent) showToast("Gagal mengambil data. Pastikan Deployment diset 'Anyone'.", "error");
+        updateSyncBadge(false, true);
+        if (!silent) showToast("Gagal mengambil data. Pastikan Deployment Apps Script diset 'Anyone'.", "error");
         return false;
+      } finally {
+        state.isSyncing = false;
+        setSyncLoading(false);
       }
     }
 
-    function updateSyncBadge(connected = Boolean(GOOGLE_SCRIPT_URL)) {
+    function setSyncLoading(isLoading) {
+      const syncBtn = document.getElementById("btn-sync-sheet");
+      const syncIcon = document.getElementById("sync-icon");
+      const syncLabel = document.getElementById("sync-btn-label");
+      if (!syncBtn) return;
+      syncBtn.disabled = isLoading;
+      if (syncIcon) syncIcon.classList.toggle("animate-spin", isLoading);
+      if (syncLabel) syncLabel.textContent = isLoading ? "Menyinkronkan..." : "Sinkronkan";
+    }
+
+    function updateSyncBadge(connected = Boolean(GOOGLE_SCRIPT_URL), hasError = false) {
       const badge = document.getElementById("sync-status-badge");
       const syncBtn = document.getElementById("btn-sync-sheet");
+      const lastSyncEl = document.getElementById("last-sync-text");
+      const clearLocalBtn = document.getElementById("btn-clear-local");
 
-      if (connected && GOOGLE_SCRIPT_URL) {
-        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Terhubung ke Google Sheets`;
+      if (GOOGLE_SCRIPT_URL) {
         syncBtn.classList.remove("hidden");
+        if (clearLocalBtn) clearLocalBtn.classList.add("hidden");
+
+        if (hasError) {
+          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/20 text-rose-200 border border-rose-400/30";
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Koneksi Sheets Terganggu`;
+        } else if (connected && state.hasLoadedCloud) {
+          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync • Google Sheets`;
+        } else {
+          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Terhubung • Memuat Data...`;
+        }
+
+        if (lastSyncEl) {
+          lastSyncEl.textContent = state.lastSyncTime ? `Diperbarui ${state.lastSyncTime}` : "";
+        }
       } else {
         badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30";
         badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Mode Sesi Lokal (Belum terhubung Spreadsheet)`;
         syncBtn.classList.add("hidden");
+        if (clearLocalBtn) clearLocalBtn.classList.remove("hidden");
+        if (lastSyncEl) lastSyncEl.textContent = "";
       }
     }
 
