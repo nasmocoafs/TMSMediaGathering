@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMS Media Gathering — Sky Terrace Package | Epicure Restaurant</title>
+
+  <!-- Google Fonts: Playfair Display (Elegan) & Inter (Bersih & Mudah Dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Warna & Tipografi Sesuai Tema Poster Epicure Restaurant -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            epicure: {
+              dark: '#132315',
+              forest: '#1C331F',
+              sage: '#2C4A30',
+              rose: '#C58E7A',
+              roseLight: '#E3B8A7',
+              cream: '#F7F4EE',
+              sand: '#EBE5DA',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-epicure-cream text-stone-800 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-epicure-dark/95 backdrop-blur-md border-b border-epicure-rose/20 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo / Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-epicure-rose/15 border border-epicure-rose/40 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-epicure-roseLight" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v8a2 2 0 002 2h10a2 2 0 002-2v-8M8 10V6a4 4 0 118 0v4" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-epicure-roseLight font-semibold leading-tight">TMS Media Gathering</p>
+          <h1 class="font-serif text-base sm:text-lg text-epicure-cream font-semibold truncate leading-tight">Epicure Sky Terrace</h1>
+        </div>
+      </div>
+
+      <!-- Mode Switcher (Disembunyikan otomatis jika URL memakai ?mode=guest) -->
+      <nav id="nav-tabs" class="flex items-center bg-epicure-forest/90 p-1 rounded-xl border border-epicure-rose/25 shrink-0">
+        <button
+          type="button"
+          id="tab-order"
+          onclick="switchView('order')"
+          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-epicure-rose text-epicure-dark shadow-sm"
+        >
+          Pilih Menu
+        </button>
+        <button
+          type="button"
+          id="tab-recap"
+          onclick="switchView('recap')"
+          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-epicure-cream/80 hover:text-white flex items-center gap-1.5"
+        >
+          <!-- Ikon Gembok tampil selama Rekap Panitia terkunci -->
+          <svg id="recap-lock-icon" class="w-3.5 h-3.5 text-epicure-roseLight shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Rekap Panitia</span>
+          <!-- Badge jumlah pesanan hanya tampil setelah PIN dibuka -->
+          <span id="nav-order-count" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-epicure-rose/25 text-epicure-roseLight">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA                                                     -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-32">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: FORM PEMESANAN MENU UNTUK TAMU MEDIA                        -->
+    <!-- =================================================================== -->
+    <section id="view-order" class="space-y-6">
+
+      <!-- Hero Banner (Terinspirasi langsung dari Poster Sky Terrace Package) -->
+      <div class="relative overflow-hidden rounded-3xl bg-epicure-dark text-epicure-cream shadow-xl border border-epicure-rose/25">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-epicure-rose/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-epicure-sage/30 blur-3xl pointer-events-none"></div>
+
+        <div class="relative p-6 sm:p-10 text-center space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-epicure-rose/15 border border-epicure-rose/35 text-epicure-roseLight text-xs font-semibold tracking-widest uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-epicure-roseLight animate-pulse"></span>
+            TMS Media Gathering
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold tracking-wide text-epicure-roseLight">
+            SKY TERRACE PACKAGE
+          </h2>
+
+          <p class="text-xs sm:text-sm tracking-[0.18em] uppercase text-epicure-rose font-medium">
+            Choose 1 Maincourse &amp; 1 Drink
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-epicure-cream/75">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-epicure-rose" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              Epicure Restaurant — Jl. Sisingamangaraja No. 21, Semarang
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM PEMESANAN -->
+      <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-6" novalidate>
+
+        <!-- STEP 1: IDENTITAS TAMU -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-stone-200/80 space-y-5">
+          <div class="flex items-center gap-3 border-b border-stone-100 pb-4">
+            <span class="w-8 h-8 rounded-full bg-epicure-dark text-epicure-roseLight font-serif font-bold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-epicure-dark">Data Peserta Media</h3>
+              <p class="text-xs sm:text-sm text-stone-500">Isi nama dan asal media agar pesanan mudah diidentifikasi saat acara.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Nama Lengkap -->
+            <div class="space-y-1.5">
+              <label for="input-nama" class="block text-xs font-semibold uppercase tracking-wider text-stone-600">
+                Nama Lengkap <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="input-nama"
+                name="nama"
+                required
+                placeholder="Contoh: Budi Santoso"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-stone-50/50 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-epicure-rose focus:border-epicure-rose focus:bg-white transition"
+              />
+              <p id="err-nama" class="hidden text-xs text-rose-600 font-medium">Nama lengkap wajib diisi.</p>
+            </div>
+
+            <!-- Media / Instansi -->
+            <div class="space-y-1.5">
+              <label for="input-media" class="block text-xs font-semibold uppercase tracking-wider text-stone-600">
+                Media / Instansi <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="input-media"
+                name="media"
+                required
+                placeholder="Contoh: Tribun Jateng / Kompas"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-stone-50/50 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-epicure-rose focus:border-epicure-rose focus:bg-white transition"
+              />
+              <p id="err-media" class="hidden text-xs text-rose-600 font-medium">Asal media atau instansi wajib diisi.</p>
+            </div>
+
+            <!-- Nomor WhatsApp (Opsional) -->
+            <div class="space-y-1.5">
+              <label for="input-wa" class="block text-xs font-semibold uppercase tracking-wider text-stone-600">
+                No. WhatsApp <span class="text-stone-400 font-normal lowercase">(opsional)</span>
+              </label>
+              <input
+                type="tel"
+                id="input-wa"
+                name="whatsapp"
+                placeholder="08xxxxxxxxxx"
+                class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-stone-50/50 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-epicure-rose focus:border-epicure-rose focus:bg-white transition"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: PILIH 1 MAINCOURSE -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-stone-200/80 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-epicure-dark text-epicure-roseLight font-serif font-bold text-sm flex items-center justify-center shrink-0">2</span>
+              <div>
+                <h3 class="font-serif text-lg sm:text-xl font-semibold text-epicure-dark">Pilih 1 Maincourse</h3>
+                <p class="text-xs sm:text-sm text-stone-500">Ketuk salah satu menu hidangan utama pilihan Anda.</p>
+              </div>
+            </div>
+
+            <!-- Filter Kategori Maincourse -->
+            <div id="maincourse-filters" class="flex flex-wrap gap-1.5">
+              <!-- Diisi oleh JavaScript -->
+            </div>
+          </div>
+
+          <p id="err-maincourse" class="hidden text-xs text-rose-600 font-medium bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5">
+            Silakan pilih 1 menu Maincourse terlebih dahulu.
+          </p>
+
+          <!-- Grid Kartu Maincourse -->
+          <div id="maincourse-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <!-- Kartu menu di-render melalui JavaScript -->
+          </div>
+        </div>
+
+        <!-- STEP 3: PILIH 1 DRINK -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-stone-200/80 space-y-5">
+          <div class="flex items-center gap-3 border-b border-stone-100 pb-4">
+            <span class="w-8 h-8 rounded-full bg-epicure-dark text-epicure-roseLight font-serif font-bold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-epicure-dark">Pilih 1 Drink</h3>
+              <p class="text-xs sm:text-sm text-stone-500">Pilih minuman favorit Anda beserta suhu penyajian (Ice / Hot) bila tersedia.</p>
+            </div>
+          </div>
+
+          <p id="err-drink" class="hidden text-xs text-rose-600 font-medium bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5">
+            Silakan pilih 1 menu Minuman terlebih dahulu.
+          </p>
+
+          <!-- Grid Kartu Minuman -->
+          <div id="drink-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <!-- Kartu minuman di-render melalui JavaScript -->
+          </div>
+        </div>
+
+        <!-- STEP 4: CATATAN KHUSUS -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-stone-200/80 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-epicure-sand text-epicure-dark font-serif font-bold text-sm flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-epicure-dark">Catatan Khusus <span class="text-xs font-sans font-normal text-stone-400">(Opsional)</span></h3>
+              <p class="text-xs sm:text-sm text-stone-500">Info alergi makanan, tidak pedas, sambal dipisah, dll.</p>
+            </div>
+          </div>
+
+          <textarea
+            id="input-catatan"
+            rows="2"
+            placeholder="Contoh: Sambal dipisah, alergi kacang, atau tanpa bawang..."
+            class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-stone-50/50 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-epicure-rose focus:border-epicure-rose focus:bg-white transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Tombol Submit Inline -->
+        <div class="flex justify-end">
+          <button
+            type="submit"
+            id="btn-submit-inline"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-epicure-dark hover:bg-epicure-forest text-epicure-cream font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2.5"
+          >
+            <span>Kirim Pilihan Menu</span>
+            <svg class="w-5 h-5 text-epicure-roseLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- KONFIRMASI TIKET PESANAN (Muncul setelah berhasil submit) -->
+      <div id="order-success-card" class="hidden bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-epicure-rose/30 text-center space-y-6">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-epicure-rose">Pesanan Tercatat</p>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-epicure-dark">Terima Kasih!</h3>
+          <p class="text-sm text-stone-500 max-w-md mx-auto">
+            Pilihan menu Anda untuk <strong>TMS Media Gathering</strong> telah berhasil kami simpan. Sampai jumpa di Epicure Restaurant!
+          </p>
+        </div>
+
+        <!-- Ringkasan Tiket -->
+        <div class="max-w-md mx-auto text-left bg-epicure-cream rounded-2xl p-5 border border-stone-200 space-y-3 text-sm">
+          <div class="flex justify-between gap-2 border-b border-stone-200/80 pb-2.5">
+            <span class="text-stone-500">Nama / Media</span>
+            <span id="ticket-guest" class="font-semibold text-epicure-dark text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-stone-200/80 pb-2.5">
+            <span class="text-stone-500">Maincourse</span>
+            <span id="ticket-main" class="font-semibold text-epicure-dark text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-stone-200/80 pb-2.5">
+            <span class="text-stone-500">Drink</span>
+            <span id="ticket-drink" class="font-semibold text-epicure-dark text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-stone-500">Catatan</span>
+            <span id="ticket-notes" class="text-stone-700 text-right">-</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onclick="resetOrderForm()"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-epicure-dark hover:bg-epicure-forest text-epicure-cream text-sm font-semibold transition"
+          >
+            + Pesan untuk Rekan Lain
+          </button>
+          <button
+            type="button"
+            onclick="copyLatestTicket()"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold transition"
+          >
+            Salin Bukti Pesanan
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: DASHBOARD REKAP PANITIA, SPREADSHEET & RESTO                -->
+    <!-- =================================================================== -->
+    <section id="view-recap" class="hidden space-y-6">
+
+      <!-- Header Panel Panitia + Status Koneksi Google Sheets -->
+      <div class="bg-epicure-dark text-epicure-cream rounded-3xl p-5 sm:p-7 shadow-lg border border-epicure-rose/25 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-epicure-rose/20 text-epicure-roseLight">
+              Panel Panitia
+            </span>
+            <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              Mode Sesi Lokal (Belum terhubung Spreadsheet)
+            </span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Rekap Pesanan &amp; Distribusi Resto</h2>
+          <p class="text-xs sm:text-sm text-epicure-cream/70">
+            Pantau jumlah porsi per menu, ekspor ke CSV/Excel, sinkronkan ke Google Sheets, atau kirim langsung ke Epicure Restaurant.
+          </p>
+        </div>
+
+        <!-- Aksi Cepat Panitia -->
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <button
+            type="button"
+            id="btn-sync-sheet"
+            onclick="refreshFromGoogleSheet(false)"
+            class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Sinkronkan
+          </button>
+
+          <button
+            type="button"
+            onclick="copyGuestLink()"
+            class="px-4 py-2.5 rounded-xl bg-epicure-forest hover:bg-epicure-sage border border-epicure-rose/30 text-epicure-cream text-xs sm:text-sm font-medium transition flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-epicure-roseLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+            Salin Link Tamu
+          </button>
+
+          <button
+            type="button"
+            onclick="openSetupModal()"
+            class="px-4 py-2.5 rounded-xl bg-epicure-rose hover:bg-epicure-roseLight text-epicure-dark text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Setup Sheets &amp; GitHub
+          </button>
+
+          <button
+            type="button"
+            onclick="lockAdminPanel()"
+            class="px-4 py-2.5 rounded-xl bg-epicure-forest hover:bg-rose-900/70 border border-epicure-rose/30 text-epicure-cream text-xs sm:text-sm font-medium transition flex items-center gap-2"
+            title="Kunci kembali halaman Rekap Panitia"
+          >
+            <svg class="w-4 h-4 text-epicure-roseLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            Kunci
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI SUMMARY CARDS -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
+          <p class="text-xs font-medium text-stone-500">Total Pesanan</p>
+          <p id="stat-total-pax" class="font-serif text-2xl sm:text-3xl font-bold text-epicure-dark mt-1">0</p>
+          <p class="text-[11px] text-stone-400 mt-0.5">Paket Sky Terrace</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
+          <p class="text-xs font-medium text-stone-500">Media / Instansi</p>
+          <p id="stat-total-media" class="font-serif text-2xl sm:text-3xl font-bold text-epicure-dark mt-1">0</p>
+          <p class="text-[11px] text-stone-400 mt-0.5">Instansi terdaftar</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
+          <p class="text-xs font-medium text-stone-500">Menu Terfavorit</p>
+          <p id="stat-top-main" class="font-semibold text-sm sm:text-base text-epicure-dark mt-1.5 line-clamp-2 leading-snug">-</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
+          <p class="text-xs font-medium text-stone-500">Catatan Khusus</p>
+          <p id="stat-total-notes" class="font-serif text-2xl sm:text-3xl font-bold text-epicure-rose mt-1">0</p>
+          <p class="text-[11px] text-stone-400 mt-0.5">Permintaan alergi / pedas</p>
+        </div>
+      </div>
+
+      <!-- AKSI EKSPOR SPREADSHEET & KIRIM KE RESTO -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/80 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-stone-600">
+          <span class="font-semibold text-epicure-dark">Siap serahkan ke restoran?</span> Unduh spreadsheet atau kirim rekap porsi langsung ke Epicure Restaurant.
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="exportCSV()"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-epicure-cream hover:bg-epicure-sand border border-stone-300 text-epicure-dark text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download Spreadsheet (.CSV)
+          </button>
+
+          <button
+            type="button"
+            onclick="copyRestoSummary()"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            Salin Teks Resto
+          </button>
+
+          <button
+            type="button"
+            onclick="sendToRestoWhatsApp()"
+            class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+            WhatsApp Epicure
+          </button>
+        </div>
+      </div>
+
+      <!-- RINGKASAN DAPUR (TOTAL PER ITEM MAINCOURSE & DRINK) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Ringkasan Maincourse -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+            <h3 class="font-serif text-lg font-semibold text-epicure-dark">Ringkasan Maincourse</h3>
+            <span id="summary-main-total" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-epicure-cream text-epicure-dark">0 porsi</span>
+          </div>
+          <div id="summary-main-list" class="space-y-3">
+            <!-- Diisi lewat JS -->
+          </div>
+        </div>
+
+        <!-- Ringkasan Drink -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+            <h3 class="font-serif text-lg font-semibold text-epicure-dark">Ringkasan Minuman</h3>
+            <span id="summary-drink-total" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-epicure-cream text-epicure-dark">0 gelas</span>
+          </div>
+          <div id="summary-drink-list" class="space-y-3">
+            <!-- Diisi lewat JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TABEL DETAIL PESANAN PER TAMU -->
+      <div class="bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-epicure-dark">Daftar Pesanan Tamu</h3>
+            <p class="text-xs text-stone-500">Data individu sesuai format kolom Spreadsheet.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Pencarian -->
+            <div class="relative flex-1 sm:flex-initial">
+              <input
+                type="text"
+                id="search-orders"
+                oninput="renderRecap()"
+                placeholder="Cari nama, media, menu..."
+                class="w-full sm:w-56 pl-9 pr-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-epicure-rose focus:bg-white transition"
+              />
+              <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+
+            <button
+              type="button"
+              onclick="askClearAllDemo()"
+              class="px-3 py-2 rounded-xl text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition"
+            >
+              Bersihkan Daftar
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabel Responsif -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-epicure-cream/80 text-[11px] uppercase tracking-wider text-stone-500 border-b border-stone-200">
+                <th class="py-3.5 px-4 font-semibold">#</th>
+                <th class="py-3.5 px-4 font-semibold">Nama &amp; Media</th>
+                <th class="py-3.5 px-4 font-semibold">Maincourse</th>
+                <th class="py-3.5 px-4 font-semibold">Drink</th>
+                <th class="py-3.5 px-4 font-semibold">Catatan</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body" class="divide-y divide-stone-100 text-sm">
+              <!-- Baris tabel di-render via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY BOTTOM ORDER SUMMARY BAR (Untuk Mobile & Desktop)              -->
+  <!-- ===================================================================== -->
+  <div id="sticky-order-bar" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-[0_-8px_24px_rgba(19,35,21,0.08)]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0 flex-1 space-y-0.5">
+        <p class="text-[10px] uppercase tracking-wider font-semibold text-epicure-rose">Pilihan Anda</p>
+        <p id="sticky-summary-text" class="text-xs sm:text-sm font-medium text-stone-600 truncate">
+          Belum memilih Maincourse &amp; Drink
+        </p>
+      </div>
+      <button
+        type="button"
+        id="btn-submit-sticky"
+        onclick="document.getElementById('order-form').requestSubmit()"
+        class="px-5 sm:px-6 py-3 rounded-xl bg-epicure-dark hover:bg-epicure-forest text-epicure-cream text-xs sm:text-sm font-semibold shadow-md transition flex items-center gap-2 shrink-0"
+      >
+        <span>Kirim Pesanan</span>
+        <svg class="w-4 h-4 text-epicure-roseLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KUNCI PIN REKAP PANITIA                                         -->
+  <!-- ===================================================================== -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden border border-stone-200">
+      <div class="bg-epicure-dark text-epicure-cream px-6 py-5 text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-epicure-rose/20 border border-epicure-rose/40 flex items-center justify-center text-epicure-roseLight">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-semibold">Akses Rekap Panitia</h3>
+        <p class="text-xs text-epicure-cream/75">Masukkan PIN panitia untuk membuka data rekap, ekspor spreadsheet, &amp; kirim ke resto.</p>
+      </div>
+
+      <form onsubmit="handlePinSubmit(event)" class="p-6 space-y-4">
+        <div class="space-y-1.5">
+          <label for="input-admin-pin" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 text-center">
+            PIN Panitia
+          </label>
+          <div class="relative">
+            <input
+              type="password"
+              id="input-admin-pin"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="••••"
+              class="w-full px-12 py-3.5 rounded-2xl border border-stone-300 bg-stone-50 text-center text-2xl font-bold tracking-[0.45em] text-epicure-dark placeholder-stone-300 focus:outline-none focus:ring-2 focus:ring-epicure-rose focus:border-epicure-rose focus:bg-white transition"
+            />
+            <!-- Tombol Lihat / Sembunyikan PIN -->
+            <button
+              type="button"
+              onclick="togglePinVisibility()"
+              aria-label="Tampilkan atau sembunyikan PIN"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-xl text-stone-400 hover:text-epicure-dark hover:bg-stone-100 transition"
+            >
+              <svg id="pin-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg id="pin-eye-closed" class="hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+              </svg>
+            </button>
+          </div>
+          <p id="err-pin" class="hidden text-xs text-rose-600 font-medium text-center pt-1">
+            PIN tidak sesuai. Silakan coba lagi.
+          </p>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button
+            type="button"
+            onclick="closePinModal()"
+            class="flex-1 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold transition"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            id="btn-pin-submit"
+            class="flex-1 py-3 rounded-xl bg-epicure-dark hover:bg-epicure-forest text-epicure-cream text-sm font-semibold shadow-sm transition"
+          >
+            Buka Rekap
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL SETUP GOOGLE SHEETS & GITHUB PAGES                              -->
+  <!-- ===================================================================== -->
+  <div id="setup-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-stone-200">
+      <!-- Header Modal -->
+      <div class="bg-epicure-dark text-epicure-cream px-6 py-4 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-serif text-xl font-semibold">Setup Google Sheets, PIN &amp; GitHub Pages</h3>
+          <p class="text-xs text-epicure-cream/70">Hubungkan form ini ke Google Spreadsheet agar seluruh pesanan masuk otomatis.</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeSetupModal()"
+          class="p-2 rounded-xl text-epicure-cream/70 hover:text-white hover:bg-white/10 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body Modal (Scrollable) -->
+      <div class="p-6 overflow-y-auto space-y-5 text-sm text-stone-700">
+        <!-- Langkah 1: URL Web App -->
+        <div class="space-y-2 bg-epicure-cream rounded-2xl p-4 border border-stone-200">
+          <label for="input-script-url" class="block text-xs font-semibold uppercase tracking-wider text-epicure-dark">
+            Uji Koneksi Google Apps Script URL (Sesi Ini)
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="url"
+              id="input-script-url"
+              placeholder="https://script.google.com/macros/s/AKfycbyq8MfsZFqVylChmcuit2DYq8P4kjnkLg_WBxw61MTqsxjyCAh_waKONof1C3D20VtGuw/exec"
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-epicure-rose"
+            />
+            <button
+              type="button"
+              onclick="saveScriptUrlSession()"
+              class="px-4 py-2.5 rounded-xl bg-epicure-dark hover:bg-epicure-forest text-epicure-cream text-xs sm:text-sm font-semibold transition shrink-0"
+            >
+              Simpan &amp; Tes
+            </button>
+          </div>
+          <p class="text-[11px] text-stone-500">
+            Agar permanen untuk semua tamu setelah di-upload ke GitHub, tempel URL tersebut pada baris <code class="px-1 py-0.5 rounded bg-stone-200 text-stone-800">let GOOGLE_SCRIPT_URL = "...";</code> dan atur PIN pada <code class="px-1 py-0.5 rounded bg-stone-200 text-stone-800">const ADMIN_PIN = "2026";</code> di file <code class="px-1 py-0.5 rounded bg-stone-200 text-stone-800">index.html</code>.
+          </p>
+        </div>
+
+        <!-- Langkah 2: Cara Setup Google Sheets -->
+        <div class="space-y-2.5">
+          <h4 class="font-semibold text-epicure-dark">Panduan Cepat Google Sheets (3 Menit):</h4>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-stone-600">
+            <li>Buat Google Spreadsheet baru di Google Drive Anda.</li>
+            <li>Klik menu <strong>Extensions &rarr; Apps Script</strong>.</li>
+            <li>Hapus isi editor, salin kode di bawah ini lalu tempel dan klik <strong>Save</strong>.</li>
+            <li>Klik <strong>Deploy &rarr; New deployment &rarr; Web app</strong>.</li>
+            <li>Set <em>Execute as</em>: <strong>Me</strong>, dan <em>Who has access</em>: <strong>Anyone</strong>, lalu klik <strong>Deploy</strong>.</li>
+            <li>Salin <strong>Web App URL</strong>, tempel ke <code class="px-1 py-0.5 rounded bg-stone-100">GOOGLE_SCRIPT_URL</code> di <code class="px-1 py-0.5 rounded bg-stone-100">index.html</code>, lalu upload ke repositori GitHub dan aktifkan <strong>GitHub Pages</strong>.</li>
+          </ol>
+        </div>
+
+        <!-- Kode Apps Script -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Kode Google Apps Script</span>
+            <button
+              type="button"
+              onclick="copyAppsScriptCode()"
+              class="px-3 py-1.5 rounded-lg bg-epicure-rose/20 hover:bg-epicure-rose/30 text-epicure-dark text-xs font-semibold transition"
+            >
+              Salin Kode
+            </button>
+          </div>
+          <pre id="apps-script-preview" class="p-4 rounded-2xl bg-stone-900 text-emerald-300 text-[11px] leading-relaxed overflow-x-auto max-h-48"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL KONFIRMASI CUSTOM (Pengganti confirm() browser)                 -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 space-y-4">
+      <h3 id="confirm-title" class="font-serif text-xl font-semibold text-epicure-dark">Konfirmasi</h3>
+      <p id="confirm-message" class="text-sm text-stone-600">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button
+          type="button"
+          onclick="closeConfirmModal()"
+          class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold transition"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="confirm-ok-btn"
+          class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition"
+        >
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER (Pengganti alert() browser)              -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none sm:max-w-sm"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI UTAMA (EDIT SEBELUM UPLOAD KE GITHUB PAGES)
+     * =========================================================================
+     * 1. GOOGLE_SCRIPT_URL: Tempel URL Web App Google Apps Script Anda di sini.
+     *    Jika kosong (""), aplikasi berjalan dalam Mode Sesi Lokal dengan
+     *    ekspor CSV & WhatsApp tetap aktif penuh.
+     * 2. ADMIN_PIN: Ubah kode PIN untuk melindungi tab Rekap Panitia.
+     */
+    let GOOGLE_SCRIPT_URL = "";
+    const ADMIN_PIN = "2026";
+    const SESSION_PIN_KEY = "tms_sky_terrace_admin_unlocked";
+
+    // Informasi Acara & Restoran (Sesuai Poster Sky Terrace Package)
+    const EVENT_CONFIG = {
+      eventName: "TMS Media Gathering",
+      packageName: "Sky Terrace Package",
+      restaurantName: "Epicure Restaurant",
+      restaurantAddress: "Jl. Sisingamangaraja No. 21, Semarang",
+      restaurantPhoneDisplay: "082225444501",
+      restaurantPhoneWA: "6282225444501"
+    };
+
+    // Daftar 12 Maincourse (Persis sesuai revisi poster terbaru)
+    const MAINCOURSE_MENU = [
+      { id: "mc-1",  name: "Nasi Campur Ubud Special",    category: "Indonesian",  desc: "Nasi hangat dengan aneka lauk khas Bali & sambal." },
+      { id: "mc-2",  name: "Nasi Sate Merah",             category: "Indonesian",  desc: "Sate ayam bumbu merah khas dengan nasi putih." },
+      { id: "mc-3",  name: "Grill Chicken Sambal Matah",  category: "Indonesian",  desc: "Ayam panggang gurih dengan sambal matah segar." },
+      { id: "mc-4",  name: "Butter Rice Peri Peri Chicken", category: "Rice & Grill", desc: "Nasi mentega harum dengan ayam panggang peri-peri." },
+      { id: "mc-5",  name: "Butter Rice Chicken De Paris", category: "Rice & Grill", desc: "Nasi mentega lembut dengan saus ayam khas Paris." },
+      { id: "mc-6",  name: "Chicken Woku",                category: "Indonesian",  desc: "Ayam masak bumbu woku rempah kaya rasa." },
+      { id: "mc-7",  name: "Nasi Goreng Sambal Terasi",   category: "Fried Rice",  desc: "Nasi goreng spesial beraroma sambal terasi." },
+      { id: "mc-8",  name: "Nasi Goreng Sambal Idjo",     category: "Fried Rice",  desc: "Nasi goreng gurih dengan sambal cabe hijau." },
+      { id: "mc-9",  name: "Soto Betawi Daging Oseng",    category: "Signature",   desc: "Kuah soto Betawi gurih dengan daging oseng empuk." },
+      { id: "mc-10", name: "Fettuccini Carbonara",        category: "Pasta",       desc: "Pasta fettuccini dengan saus krim keju lembut." },
+      { id: "mc-11", name: "Nori Aglio Olio Fettuccini",  category: "Pasta",       desc: "Fettuccini tumis bawang putih dengan taburan nori." },
+      { id: "mc-12", name: "Crispy Chicken Hot Plate",    category: "Hot Plate",   desc: "Ayam renyah disajikan hangat di atas hot plate." }
+    ];
+
+    // Daftar 5 Minuman (Mendukung pilihan suhu Ice / Hot agar akurat untuk dapur)
+    const DRINK_MENU = [
+      { id: "dr-1", name: "Tea",             hasTemp: true,  desc: "Teh seduh segar pilihan dingin atau hangat." },
+      { id: "dr-2", name: "Lemon Tea",       hasTemp: true,  desc: "Perpaduan teh dan perasan lemon menyegarkan." },
+      { id: "dr-3", name: "Cinnamon Ginger", hasTemp: true,  desc: "Minuman rempah kayu manis & jahe aromatik." },
+      { id: "dr-4", name: "Mineral Water",   hasTemp: false, desc: "Air mineral kemasan dingin / biasa." },
+      { id: "dr-5", name: "Infused Water",   hasTemp: false, desc: "Air segar dengan potongan buah alami." }
+    ];
+
+    // Kode Google Apps Script yang siap disalin oleh Panitia
+    const APPS_SCRIPT_TEMPLATE = `const SHEET_NAME = "Rekap Pesanan";
+
+function getOrCreateSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(["ID", "Waktu", "Nama Tamu", "Media / Instansi", "No. WhatsApp", "Maincourse", "Drink", "Catatan"]);
+    sheet.getRange(1, 1, 1, 8).setFontWeight("bold").setBackground("#132315").setFontColor("#ffffff");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  const sheet = getOrCreateSheet();
+  const data = sheet.getDataRange().getValues();
+  const rows = [];
+  for (let i = 1; i < data.length; i++) {
+    if (!data[i][0] && !data[i][2]) continue;
+    rows.push({
+      id: String(data[i][0]),
+      timestamp: String(data[i][1]),
+      nama: String(data[i][2]),
+      media: String(data[i][3]),
+      whatsapp: String(data[i][4]).replace(/^'/, ""),
+      maincourse: String(data[i][5]),
+      drink: String(data[i][6]),
+      catatan: String(data[i][7])
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "success", data: rows }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = getOrCreateSheet();
+  const payload = JSON.parse(e.postData.contents);
+
+  if (payload.action === "delete" && payload.id) {
+    const data = sheet.getDataRange().getValues();
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][0]) === String(payload.id)) {
+        sheet.deleteRow(i + 1);
+        break;
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "deleted" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  sheet.appendRow([
+    payload.id || Utilities.getUuid(),
+    payload.timestamp || new Date().toLocaleString("id-ID"),
+    payload.nama || "",
+    payload.media || "",
+    payload.whatsapp ? "'" + payload.whatsapp : "",
+    payload.maincourse || "",
+    payload.drink || "",
+    payload.catatan || "-"
+  ]);
+
+  return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    let state = {
+      activeView: "order",
+      activeCategory: "Semua",
+      selectedMainId: null,
+      selectedDrinkId: null,
+      selectedDrinkTemp: "Ice",
+      latestOrder: null,
+      isSubmitting: false,
+      isAdminUnlocked: false,
+      pinFailCount: 0,
+      pinLockUntil: 0,
+      confirmCallback: null,
+      // Data contoh awal agar Panitia langsung melihat tampilan rekap & ekspor
+      orders: [
+        {
+          id: "TMS-DEMO-1",
+          timestamp: "30/11/2026 18.15",
+          nama: "Rina Wulandari",
+          media: "Kompas.com",
+          whatsapp: "081234567890",
+          maincourse: "Soto Betawi Daging Oseng",
+          drink: "Ice Lemon Tea",
+          catatan: "Sambal dipisah ya"
+        },
+        {
+          id: "TMS-DEMO-2",
+          timestamp: "30/11/2026 18.22",
+          nama: "Dimas Pratama",
+          media: "Tribun Jateng",
+          whatsapp: "081398765432",
+          maincourse: "Nasi Campur Ubud Special",
+          drink: "Hot Cinnamon Ginger",
+          catatan: "-"
+        },
+        {
+          id: "TMS-DEMO-3",
+          timestamp: "30/11/2026 18.30",
+          nama: "Ayu Lestari",
+          media: "DetikJateng",
+          whatsapp: "085712345678",
+          maincourse: "Soto Betawi Daging Oseng",
+          drink: "Infused Water",
+          catatan: "Tanpa daun bawang"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // INISIALISASI APLIKASI SAAT HALAMAN SELESAI DIMUAT
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        // Cek apakah URL memakai ?mode=guest -> sembunyikan seluruh tab panitia
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("mode") === "guest") {
+          document.getElementById("nav-tabs").classList.add("hidden");
+        } else {
+          // Pulihkan sesi unlock PIN panitia jika sebelumnya sudah login di tab ini
+          try {
+            if (sessionStorage.getItem(SESSION_PIN_KEY) === "1") {
+              state.isAdminUnlocked = true;
+            }
+          } catch (_) {
+            // Abaikan jika sessionStorage dibatasi browser
+          }
+        }
+
+        // Tampilkan template Apps Script di modal setup
+        document.getElementById("apps-script-preview").textContent = APPS_SCRIPT_TEMPLATE;
+        if (GOOGLE_SCRIPT_URL) {
+          document.getElementById("input-script-url").value = GOOGLE_SCRIPT_URL;
+        }
+
+        // Render seluruh tampilan awal
+        updateAdminLockUI();
+        updateSyncBadge();
+        renderCategoryFilters();
+        renderMaincourseGrid();
+        renderDrinkGrid();
+        updateStickySummary();
+        renderRecap();
+
+        // Jika URL Google Sheets sudah diisi permanen, langsung tarik data terbaru
+        if (GOOGLE_SCRIPT_URL) {
+          refreshFromGoogleSheet(true);
+        }
+
+        // Tutup modal dengan tombol Escape
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closePinModal();
+            closeSetupModal();
+            closeConfirmModal();
+          }
+        });
+      } catch (err) {
+        console.error("Gagal menginisialisasi aplikasi:", err);
+      }
+    });
+
+    // =========================================================================
+    // RENDER MENU MAINCOURSE & DRINK
+    // =========================================================================
+    function renderCategoryFilters() {
+      const categories = ["Semua", ...new Set(MAINCOURSE_MENU.map(m => m.category))];
+      const container = document.getElementById("maincourse-filters");
+
+      container.innerHTML = categories.map(cat => {
+        const isActive = state.activeCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="setCategory('${cat}')"
+            class="px-3 py-1.5 rounded-full text-xs font-medium transition ${
+              isActive
+                ? "bg-epicure-dark text-epicure-cream shadow-sm"
+                : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+            }"
+          >
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      state.activeCategory = cat;
+      renderCategoryFilters();
+      renderMaincourseGrid();
+    }
+
+    function renderMaincourseGrid() {
+      const container = document.getElementById("maincourse-grid");
+      const items = state.activeCategory === "Semua"
+        ? MAINCOURSE_MENU
+        : MAINCOURSE_MENU.filter(m => m.category === state.activeCategory);
+
+      container.innerHTML = items.map(item => {
+        const isSelected = state.selectedMainId === item.id;
+        return `
+          <button
+            type="button"
+            onclick="selectMaincourse('${item.id}')"
+            class="text-left p-4 rounded-2xl border-2 transition-all duration-200 flex flex-col justify-between gap-2.5 ${
+              isSelected
+                ? "border-epicure-dark bg-epicure-dark text-epicure-cream shadow-md ring-2 ring-epicure-rose/40"
+                : "border-stone-200 bg-epicure-cream/40 hover:border-epicure-rose/70 hover:bg-white text-stone-800"
+            }"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider ${
+                isSelected
+                  ? "bg-epicure-rose/25 text-epicure-roseLight"
+                  : item.category === "Signature"
+                    ? "bg-amber-100 text-amber-800"
+                    : "bg-stone-200/70 text-stone-600"
+              }">
+                ${escapeHtml(item.category)}
+              </span>
+
+              <span class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                isSelected
+                  ? "border-epicure-roseLight bg-epicure-rose text-epicure-dark"
+                  : "border-stone-300 bg-white"
+              }">
+                ${isSelected ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ""}
+              </span>
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base leading-snug ${isSelected ? "text-white" : "text-epicure-dark"}">
+                ${escapeHtml(item.name)}
+              </h4>
+              <p class="text-xs mt-1 leading-relaxed ${isSelected ? "text-epicure-cream/75" : "text-stone-500"}">
+                ${escapeHtml(item.desc)}
+              </p>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectMaincourse(id) {
+      state.selectedMainId = id;
+      document.getElementById("err-maincourse").classList.add("hidden");
+      renderMaincourseGrid();
+      updateStickySummary();
+    }
+
+    function renderDrinkGrid() {
+      const container = document.getElementById("drink-grid");
+
+      container.innerHTML = DRINK_MENU.map(item => {
+        const isSelected = state.selectedDrinkId === item.id;
+        return `
+          <div
+            onclick="selectDrink('${item.id}')"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDrink('${item.id}');}"
+            class="cursor-pointer text-left p-4 rounded-2xl border-2 transition-all duration-200 flex flex-col justify-between gap-3 ${
+              isSelected
+                ? "border-epicure-dark bg-epicure-dark text-epicure-cream shadow-md ring-2 ring-epicure-rose/40"
+                : "border-stone-200 bg-epicure-cream/40 hover:border-epicure-rose/70 hover:bg-white text-stone-800"
+            }"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-semibold text-sm sm:text-base ${isSelected ? "text-white" : "text-epicure-dark"}">
+                  ${escapeHtml(item.name)}
+                </h4>
+                <p class="text-xs mt-1 ${isSelected ? "text-epicure-cream/75" : "text-stone-500"}">
+                  ${escapeHtml(item.desc)}
+                </p>
+              </div>
+              <span class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
+                isSelected
+                  ? "border-epicure-roseLight bg-epicure-rose text-epicure-dark"
+                  : "border-stone-300 bg-white"
+              }">
+                ${isSelected ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>` : ""}
+              </span>
+            </div>
+
+            ${item.hasTemp ? `
+              <div class="flex items-center gap-2 pt-1" onclick="event.stopPropagation()">
+                <button
+                  type="button"
+                  onclick="selectDrink('${item.id}', 'Ice')"
+                  class="flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold transition ${
+                    isSelected && state.selectedDrinkTemp === "Ice"
+                      ? "bg-epicure-rose text-epicure-dark shadow-sm"
+                      : isSelected
+                        ? "bg-epicure-forest text-epicure-cream/80 hover:text-white border border-epicure-rose/30"
+                        : "bg-white text-stone-600 border border-stone-200 hover:border-epicure-rose"
+                  }"
+                >
+                  ❄️ Ice
+                </button>
+                <button
+                  type="button"
+                  onclick="selectDrink('${item.id}', 'Hot')"
+                  class="flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold transition ${
+                    isSelected && state.selectedDrinkTemp === "Hot"
+                      ? "bg-epicure-rose text-epicure-dark shadow-sm"
+                      : isSelected
+                        ? "bg-epicure-forest text-epicure-cream/80 hover:text-white border border-epicure-rose/30"
+                        : "bg-white text-stone-600 border border-stone-200 hover:border-epicure-rose"
+                  }"
+                >
+                  ☕ Hot
+                </button>
+              </div>
+            ` : `
+              <div class="pt-1">
+                <span class="inline-block text-[11px] font-medium px-2.5 py-1 rounded-lg ${
+                  isSelected ? "bg-epicure-forest text-epicure-roseLight" : "bg-stone-100 text-stone-500"
+                }">
+                  Penyajian Standar
+                </span>
+              </div>
+            `}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectDrink(id, temp) {
+      state.selectedDrinkId = id;
+      if (temp) {
+        state.selectedDrinkTemp = temp;
+      }
+      document.getElementById("err-drink").classList.add("hidden");
+      renderDrinkGrid();
+      updateStickySummary();
+    }
+
+    function getSelectedMainLabel() {
+      const item = MAINCOURSE_MENU.find(m => m.id === state.selectedMainId);
+      return item ? item.name : "";
+    }
+
+    function getSelectedDrinkLabel() {
+      const item = DRINK_MENU.find(d => d.id === state.selectedDrinkId);
+      if (!item) return "";
+      return item.hasTemp ? `${state.selectedDrinkTemp} ${item.name}` : item.name;
+    }
+
+    function updateStickySummary() {
+      const mainLabel = getSelectedMainLabel();
+      const drinkLabel = getSelectedDrinkLabel();
+      const summaryEl = document.getElementById("sticky-summary-text");
+
+      if (!mainLabel && !drinkLabel) {
+        summaryEl.textContent = "Belum memilih Maincourse & Drink";
+        summaryEl.className = "text-xs sm:text-sm font-medium text-stone-400 truncate";
+      } else {
+        const parts = [
+          mainLabel ? `🍽️ ${mainLabel}` : "🍽️ Belum pilih Maincourse",
+          drinkLabel ? `🥤 ${drinkLabel}` : "🥤 Belum pilih Drink"
+        ];
+        summaryEl.textContent = parts.join("  •  ");
+        summaryEl.className = "text-xs sm:text-sm font-semibold text-epicure-dark truncate";
+      }
+    }
+
+    // =========================================================================
+    // NAVIGASI TAB (PILIH MENU <-> REKAP PANITIA) & KUNCI PIN PANITIA
+    // =========================================================================
+    function switchView(viewName) {
+      // Wajib buka kunci PIN terlebih dahulu sebelum masuk ke Rekap Panitia
+      if (viewName === "recap" && !state.isAdminUnlocked) {
+        openPinModal();
+        return;
+      }
+
+      state.activeView = viewName;
+      const viewOrder = document.getElementById("view-order");
+      const viewRecap = document.getElementById("view-recap");
+      const tabOrder = document.getElementById("tab-order");
+      const tabRecap = document.getElementById("tab-recap");
+      const stickyBar = document.getElementById("sticky-order-bar");
+
+      if (viewName === "order") {
+        viewOrder.classList.remove("hidden");
+        viewRecap.classList.add("hidden");
+
+        tabOrder.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-epicure-rose text-epicure-dark shadow-sm";
+        tabRecap.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-epicure-cream/80 hover:text-white flex items-center gap-1.5";
+
+        const successVisible = !document.getElementById("order-success-card").classList.contains("hidden");
+        stickyBar.classList.toggle("hidden", successVisible);
+      } else {
+        viewOrder.classList.add("hidden");
+        viewRecap.classList.remove("hidden");
+        stickyBar.classList.add("hidden");
+
+        tabRecap.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-epicure-rose text-epicure-dark shadow-sm flex items-center gap-1.5";
+        tabOrder.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-epicure-cream/80 hover:text-white";
+
+        renderRecap();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openPinModal() {
+      const modal = document.getElementById("pin-modal");
+      const input = document.getElementById("input-admin-pin");
+      const err = document.getElementById("err-pin");
+
+      input.value = "";
+      input.type = "password";
+      document.getElementById("pin-eye-open").classList.remove("hidden");
+      document.getElementById("pin-eye-closed").classList.add("hidden");
+      err.classList.add("hidden");
+
+      modal.classList.remove("hidden");
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closePinModal() {
+      document.getElementById("pin-modal").classList.add("hidden");
+    }
+
+    function togglePinVisibility() {
+      const input = document.getElementById("input-admin-pin");
+      const eyeOpen = document.getElementById("pin-eye-open");
+      const eyeClosed = document.getElementById("pin-eye-closed");
+
+      if (input.type === "password") {
+        input.type = "text";
+        eyeOpen.classList.add("hidden");
+        eyeClosed.classList.remove("hidden");
+      } else {
+        input.type = "password";
+        eyeOpen.classList.remove("hidden");
+        eyeClosed.classList.add("hidden");
+      }
+      input.focus();
+    }
+
+    function handlePinSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById("input-admin-pin");
+      const err = document.getElementById("err-pin");
+      const now = Date.now();
+
+      // Perlindungan jeda singkat jika salah PIN 5 kali berturut-turut
+      if (state.pinLockUntil > now) {
+        const sisaDetik = Math.ceil((state.pinLockUntil - now) / 1000);
+        err.textContent = `Terlalu banyak percobaan. Coba lagi dalam ${sisaDetik} detik.`;
+        err.classList.remove("hidden");
+        return;
+      }
+
+      const enteredPin = input.value.trim();
+      if (enteredPin === ADMIN_PIN) {
+        state.isAdminUnlocked = true;
+        state.pinFailCount = 0;
+        state.pinLockUntil = 0;
+        try {
+          sessionStorage.setItem(SESSION_PIN_KEY, "1");
+        } catch (_) {}
+
+        updateAdminLockUI();
+        closePinModal();
+        showToast("Akses Rekap Panitia berhasil dibuka.", "success");
+        switchView("recap");
+      } else {
+        state.pinFailCount += 1;
+        if (state.pinFailCount >= 5) {
+          state.pinLockUntil = Date.now() + 15000;
+          state.pinFailCount = 0;
+          err.textContent = "Salah PIN 5 kali. Tunggu 15 detik sebelum mencoba lagi.";
+        } else {
+          err.textContent = "PIN tidak sesuai. Silakan coba lagi.";
+        }
+        err.classList.remove("hidden");
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function lockAdminPanel() {
+      state.isAdminUnlocked = false;
+      try {
+        sessionStorage.removeItem(SESSION_PIN_KEY);
+      } catch (_) {}
+
+      updateAdminLockUI();
+      switchView("order");
+      showToast("Halaman Rekap Panitia telah dikunci kembali.", "info");
+    }
+
+    function updateAdminLockUI() {
+      const lockIcon = document.getElementById("recap-lock-icon");
+      const countBadge = document.getElementById("nav-order-count");
+      if (state.isAdminUnlocked) {
+        lockIcon.classList.add("hidden");
+        countBadge.classList.remove("hidden");
+      } else {
+        lockIcon.classList.remove("hidden");
+        countBadge.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // SUBMIT PESANAN (Validasi -> Simpan Lokal / Kirim ke Google Sheets)
+    // =========================================================================
+    async function handleOrderSubmit(event) {
+      event.preventDefault();
+      if (state.isSubmitting) return;
+
+      const namaInput = document.getElementById("input-nama");
+      const mediaInput = document.getElementById("input-media");
+      const waInput = document.getElementById("input-wa");
+      const catatanInput = document.getElementById("input-catatan");
+
+      const nama = namaInput.value.trim();
+      const media = mediaInput.value.trim();
+      const whatsapp = waInput.value.trim();
+      const catatan = catatanInput.value.trim() || "-";
+      const maincourse = getSelectedMainLabel();
+      const drink = getSelectedDrinkLabel();
+
+      let firstErrorEl = null;
+
+      if (!nama) {
+        document.getElementById("err-nama").classList.remove("hidden");
+        firstErrorEl = firstErrorEl || namaInput;
+      } else {
+        document.getElementById("err-nama").classList.add("hidden");
+      }
+
+      if (!media) {
+        document.getElementById("err-media").classList.remove("hidden");
+        firstErrorEl = firstErrorEl || mediaInput;
+      } else {
+        document.getElementById("err-media").classList.add("hidden");
+      }
+
+      if (!maincourse) {
+        document.getElementById("err-maincourse").classList.remove("hidden");
+        firstErrorEl = firstErrorEl || document.getElementById("err-maincourse");
+      }
+
+      if (!drink) {
+        document.getElementById("err-drink").classList.remove("hidden");
+        firstErrorEl = firstErrorEl || document.getElementById("err-drink");
+      }
+
+      if (firstErrorEl) {
+        firstErrorEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("Mohon lengkapi nama, media, 1 maincourse, dan 1 drink.", "error");
+        return;
+      }
+
+      const now = new Date();
+      const timestamp = now.toLocaleDateString("id-ID", {
+        day: "2-digit", month: "2-digit", year: "numeric"
+      }) + " " + now.toLocaleTimeString("id-ID", {
+        hour: "2-digit", minute: "2-digit"
+      });
+
+      const newOrder = {
+        id: "TMS-" + Date.now().toString().slice(-6),
+        timestamp,
+        nama,
+        media,
+        whatsapp,
+        maincourse,
+        drink,
+        catatan
+      };
+
+      state.isSubmitting = true;
+      setSubmitLoading(true);
+
+      try {
+        if (GOOGLE_SCRIPT_URL) {
+          const response = await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(newOrder)
+          });
+          if (!response.ok) {
+            throw new Error("Respon server Google Sheets tidak valid.");
+          }
+          showToast("Pesanan berhasil masuk ke Google Sheets!", "success");
+        } else {
+          showToast("Pesanan berhasil dicatat di daftar rekap!", "success");
+        }
+
+        state.orders.unshift(newOrder);
+        state.latestOrder = newOrder;
+
+        document.getElementById("ticket-guest").textContent = `${newOrder.nama} (${newOrder.media})`;
+        document.getElementById("ticket-main").textContent = newOrder.maincourse;
+        document.getElementById("ticket-drink").textContent = newOrder.drink;
+        document.getElementById("ticket-notes").textContent = newOrder.catatan;
+
+        document.getElementById("order-form").classList.add("hidden");
+        document.getElementById("sticky-order-bar").classList.add("hidden");
+        document.getElementById("order-success-card").classList.remove("hidden");
+
+        renderRecap();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Gagal mengirim pesanan:", err);
+        showToast("Gagal terhubung ke Google Sheets. Periksa URL Web App atau koneksi internet.", "error");
+      } finally {
+        state.isSubmitting = false;
+        setSubmitLoading(false);
+      }
+    }
+
+    function setSubmitLoading(isLoading) {
+      const btnInline = document.getElementById("btn-submit-inline");
+      const btnSticky = document.getElementById("btn-submit-sticky");
+      btnInline.disabled = isLoading;
+      btnSticky.disabled = isLoading;
+      btnInline.innerHTML = isLoading
+        ? `<span>Menyimpan Pesanan...</span>`
+        : `<span>Kirim Pilihan Menu</span><svg class="w-5 h-5 text-epicure-roseLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>`;
+      btnSticky.innerHTML = isLoading
+        ? `<span>Menyimpan...</span>`
+        : `<span>Kirim Pesanan</span><svg class="w-4 h-4 text-epicure-roseLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+    }
+
+    function resetOrderForm() {
+      document.getElementById("order-form").reset();
+      state.selectedMainId = null;
+      state.selectedDrinkId = null;
+      state.selectedDrinkTemp = "Ice";
+      state.activeCategory = "Semua";
+
+      renderCategoryFilters();
+      renderMaincourseGrid();
+      renderDrinkGrid();
+      updateStickySummary();
+
+      document.getElementById("order-success-card").classList.add("hidden");
+      document.getElementById("order-form").classList.remove("hidden");
+      document.getElementById("sticky-order-bar").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyLatestTicket() {
+      if (!state.latestOrder) return;
+      const o = state.latestOrder;
+      const text = [
+        `*Konfirmasi Menu — ${EVENT_CONFIG.eventName}*`,
+        `Venue: ${EVENT_CONFIG.restaurantName}`,
+        `Nama: ${o.nama} (${o.media})`,
+        `Maincourse: ${o.maincourse}`,
+        `Drink: ${o.drink}`,
+        `Catatan: ${o.catatan}`
+      ].join("\n");
+      copyTextToClipboard(text, "Bukti pesanan berhasil disalin!");
+    }
+
+    // =========================================================================
+    // RENDER DASHBOARD REKAP PANITIA
+    // =========================================================================
+    function renderRecap() {
+      const orders = state.orders;
+      const totalPax = orders.length;
+
+      document.getElementById("nav-order-count").textContent = totalPax;
+
+      const mainCounts = {};
+      const drinkCounts = {};
+      const mediaSet = new Set();
+      let notesCount = 0;
+
+      orders.forEach(o => {
+        if (o.maincourse) mainCounts[o.maincourse] = (mainCounts[o.maincourse] || 0) + 1;
+        if (o.drink) drinkCounts[o.drink] = (drinkCounts[o.drink] || 0) + 1;
+        if (o.media) mediaSet.add(o.media.trim().toLowerCase());
+        if (o.catatan && o.catatan !== "-") notesCount++;
+      });
+
+      const sortedMains = Object.entries(mainCounts).sort((a, b) => b[1] - a[1]);
+      const sortedDrinks = Object.entries(drinkCounts).sort((a, b) => b[1] - a[1]);
+
+      document.getElementById("stat-total-pax").textContent = totalPax;
+      document.getElementById("stat-total-media").textContent = mediaSet.size;
+      document.getElementById("stat-top-main").textContent = sortedMains.length > 0
+        ? `${sortedMains[0][0]} (${sortedMains[0][1]})`
+        : "-";
+      document.getElementById("stat-total-notes").textContent = notesCount;
+
+      document.getElementById("summary-main-total").textContent = `${totalPax} porsi`;
+      const mainListEl = document.getElementById("summary-main-list");
+      if (sortedMains.length === 0) {
+        mainListEl.innerHTML = `<p class="text-sm text-stone-400 italic py-4 text-center">Belum ada pesanan masuk.</p>`;
+      } else {
+        mainListEl.innerHTML = sortedMains.map(([name, count]) => {
+          const pct = Math.round((count / totalPax) * 100);
+          return `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs sm:text-sm">
+                <span class="font-medium text-stone-800">${escapeHtml(name)}</span>
+                <span class="font-bold text-epicure-dark">${count} <span class="text-stone-400 font-normal text-xs">(${pct}%)</span></span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+                <div class="h-full rounded-full bg-epicure-dark transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("summary-drink-total").textContent = `${totalPax} gelas`;
+      const drinkListEl = document.getElementById("summary-drink-list");
+      if (sortedDrinks.length === 0) {
+        drinkListEl.innerHTML = `<p class="text-sm text-stone-400 italic py-4 text-center">Belum ada pesanan masuk.</p>`;
+      } else {
+        drinkListEl.innerHTML = sortedDrinks.map(([name, count]) => {
+          const pct = Math.round((count / totalPax) * 100);
+          return `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs sm:text-sm">
+                <span class="font-medium text-stone-800">${escapeHtml(name)}</span>
+                <span class="font-bold text-epicure-dark">${count} <span class="text-stone-400 font-normal text-xs">(${pct}%)</span></span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+                <div class="h-full rounded-full bg-epicure-rose transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const query = (document.getElementById("search-orders")?.value || "").trim().toLowerCase();
+      const filteredOrders = orders.filter(o => {
+        if (!query) return true;
+        return [o.nama, o.media, o.maincourse, o.drink, o.catatan]
+          .join(" ")
+          .toLowerCase()
+          .includes(query);
+      });
+
+      const tbody = document.getElementById("orders-table-body");
+      if (filteredOrders.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-10 text-center text-stone-400 text-sm">
+              ${orders.length === 0 ? "Belum ada pesanan yang tercatat." : "Tidak ada data yang cocok dengan pencarian."}
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filteredOrders.map((o, idx) => `
+          <tr class="hover:bg-stone-50/80 transition">
+            <td class="py-3.5 px-4 text-xs text-stone-400 font-medium">${idx + 1}</td>
+            <td class="py-3.5 px-4">
+              <p class="font-semibold text-epicure-dark">${escapeHtml(o.nama)}</p>
+              <p class="text-xs text-stone-500">${escapeHtml(o.media)}${o.whatsapp ? ' · ' + escapeHtml(o.whatsapp) : ''}</p>
+              <p class="text-[10px] text-stone-400 mt-0.5">${escapeHtml(o.timestamp)}</p>
+            </td>
+            <td class="py-3.5 px-4 font-medium text-stone-800">${escapeHtml(o.maincourse)}</td>
+            <td class="py-3.5 px-4">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-epicure-cream text-epicure-dark text-xs font-medium border border-stone-200/70">
+                ${escapeHtml(o.drink)}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-stone-600 max-w-[180px]">${escapeHtml(o.catatan)}</td>
+            <td class="py-3.5 px-4 text-right">
+              <button
+                type="button"
+                onclick="askDeleteOrder('${o.id}', '${escapeHtml(o.nama).replace(/'/g, "\\'")}')"
+                class="p-2 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition"
+                title="Hapus pesanan"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    // =========================================================================
+    // HAPUS DATA DENGAN MODAL KONFIRMASI CUSTOM
+    // =========================================================================
+    function askDeleteOrder(id, nama) {
+      openConfirmModal(
+        "Hapus Pesanan?",
+        `Pesanan atas nama "${nama}" akan dihapus dari daftar rekap.`,
+        async () => {
+          if (GOOGLE_SCRIPT_URL) {
+            try {
+              await fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "delete", id })
+              });
+            } catch (err) {
+              console.error("Gagal menghapus di Google Sheets:", err);
+            }
+          }
+          state.orders = state.orders.filter(o => o.id !== id);
+          renderRecap();
+          showToast(`Pesanan ${nama} telah dihapus.`, "info");
+        }
+      );
+    }
+
+    function askClearAllDemo() {
+      if (state.orders.length === 0) {
+        showToast("Daftar pesanan sudah kosong.", "info");
+        return;
+      }
+      openConfirmModal(
+        "Bersihkan Daftar Sesi Ini?",
+        "Semua data yang tampil di halaman ini akan dikosongkan. (Data yang sudah tersimpan di Google Sheets tetap aman).",
+        () => {
+          state.orders = [];
+          renderRecap();
+          showToast("Daftar tampilan berhasil dikosongkan.", "info");
+        }
+      );
+    }
+
+    // =========================================================================
+    // EKSPOR SPREADSHEET (.CSV) & FORMAT REKAP WHATSAPP KE RESTO
+    // =========================================================================
+    function exportCSV() {
+      if (state.orders.length === 0) {
+        showToast("Belum ada data pesanan untuk diunduh.", "error");
+        return;
+      }
+
+      try {
+        const headers = ["No", "ID", "Waktu", "Nama Tamu", "Media / Instansi", "No. WhatsApp", "Maincourse", "Drink", "Catatan"];
+        const rows = state.orders.map((o, i) => [
+          i + 1,
+          o.id,
+          o.timestamp,
+          o.nama,
+          o.media,
+          o.whatsapp ? `="${o.whatsapp}"` : "",
+          o.maincourse,
+          o.drink,
+          o.catatan
+        ]);
+
+        const mainCounts = {};
+        const drinkCounts = {};
+        state.orders.forEach(o => {
+          mainCounts[o.maincourse] = (mainCounts[o.maincourse] || 0) + 1;
+          drinkCounts[o.drink] = (drinkCounts[o.drink] || 0) + 1;
+        });
+
+        rows.push([]);
+        rows.push(["RINGKASAN MAINCOURSE", "JUMLAH PORSI"]);
+        Object.entries(mainCounts).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => rows.push([k, v]));
+
+        rows.push([]);
+        rows.push(["RINGKASAN MINUMAN", "JUMLAH GELAS"]);
+        Object.entries(drinkCounts).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => rows.push([k, v]));
+
+        const csvContent = "\uFEFF" + [headers, ...rows]
+          .map(row => row.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+          .join("\r\n");
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        link.href = url;
+        link.setAttribute("download", `Rekap_Menu_TMS_Media_Gathering_${dateStamp}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast("File Spreadsheet (.CSV) berhasil diunduh!", "success");
+      } catch (err) {
+        console.error("Gagal export CSV:", err);
+        showToast("Gagal membuat file CSV.", "error");
+      }
+    }
+
+    function buildRestoSummaryText() {
+      const orders = state.orders;
+      const mainCounts = {};
+      const drinkCounts = {};
+      const specialNotes = [];
+
+      orders.forEach(o => {
+        mainCounts[o.maincourse] = (mainCounts[o.maincourse] || 0) + 1;
+        drinkCounts[o.drink] = (drinkCounts[o.drink] || 0) + 1;
+        if (o.catatan && o.catatan !== "-") {
+          specialNotes.push(`- ${o.nama} (${o.maincourse}): ${o.catatan}`);
+        }
+      });
+
+      const lines = [
+        `Halo *${EVENT_CONFIG.restaurantName}*,`,
+        `Berikut rekap pesanan *${EVENT_CONFIG.packageName}* untuk acara *${EVENT_CONFIG.eventName}*:`,
+        ``,
+        `Total Peserta: *${orders.length} Pax*`,
+        ``,
+        `*MAINCOURSE:*`,
+        ...Object.entries(mainCounts)
+          .sort((a, b) => b[1] - a[1])
+          .map(([name, qty]) => `• ${name}: *${qty} porsi*`),
+        ``,
+        `*DRINK:*`,
+        ...Object.entries(drinkCounts)
+          .sort((a, b) => b[1] - a[1])
+          .map(([name, qty]) => `• ${name}: *${qty} gelas*`)
+      ];
+
+      if (specialNotes.length > 0) {
+        lines.push(``, `*CATATAN KHUSUS:*`, ...specialNotes);
+      }
+
+      lines.push(``, `Terima kasih!`);
+      return lines.join("\n");
+    }
+
+    function copyRestoSummary() {
+      if (state.orders.length === 0) {
+        showToast("Belum ada pesanan untuk direkap.", "error");
+        return;
+      }
+      copyTextToClipboard(buildRestoSummaryText(), "Rekap pesanan untuk restoran berhasil disalin!");
+    }
+
+    function sendToRestoWhatsApp() {
+      if (state.orders.length === 0) {
+        showToast("Belum ada pesanan untuk dikirim ke restoran.", "error");
+        return;
+      }
+      const message = encodeURIComponent(buildRestoSummaryText());
+      const waUrl = `https://wa.me/${EVENT_CONFIG.restaurantPhoneWA}?text=${message}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // INTEGRASI GOOGLE SHEETS & LINK KHUSUS TAMU
+    // =========================================================================
+    function openSetupModal() {
+      document.getElementById("setup-modal").classList.remove("hidden");
+    }
+
+    function closeSetupModal() {
+      document.getElementById("setup-modal").classList.add("hidden");
+    }
+
+    async function saveScriptUrlSession() {
+      const urlVal = document.getElementById("input-script-url").value.trim();
+      if (!urlVal) {
+        GOOGLE_SCRIPT_URL = "";
+        updateSyncBadge();
+        showToast("Koneksi Google Sheets dilepas (kembali ke Mode Lokal).", "info");
+        return;
+      }
+      if (!urlVal.startsWith("https://script.google.com/")) {
+        showToast("URL harus diawali https://script.google.com/...", "error");
+        return;
+      }
+
+      GOOGLE_SCRIPT_URL = urlVal;
+      updateSyncBadge();
+      const ok = await refreshFromGoogleSheet(false);
+      if (ok) {
+        closeSetupModal();
+      }
+    }
+
+    async function refreshFromGoogleSheet(silent = false) {
+      if (!GOOGLE_SCRIPT_URL) return false;
+      try {
+        if (!silent) showToast("Menghubungkan ke Google Sheets...", "info");
+        const res = await fetch(GOOGLE_SCRIPT_URL);
+        if (!res.ok) throw new Error("HTTP Error " + res.status);
+        const json = await res.json();
+        if (json.status === "success" && Array.isArray(json.data)) {
+          state.orders = json.data.reverse();
+          renderRecap();
+          updateSyncBadge(true);
+          if (!silent) showToast(`Berhasil sinkron ${state.orders.length} data dari Google Sheets!`, "success");
+          return true;
+        }
+        throw new Error("Format respon tidak dikenali.");
+      } catch (err) {
+        console.error("Gagal fetch Google Sheets:", err);
+        if (!silent) showToast("Gagal mengambil data. Pastikan Deployment diset 'Anyone'.", "error");
+        return false;
+      }
+    }
+
+    function updateSyncBadge(connected = Boolean(GOOGLE_SCRIPT_URL)) {
+      const badge = document.getElementById("sync-status-badge");
+      const syncBtn = document.getElementById("btn-sync-sheet");
+
+      if (connected && GOOGLE_SCRIPT_URL) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Terhubung ke Google Sheets`;
+        syncBtn.classList.remove("hidden");
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Mode Sesi Lokal (Belum terhubung Spreadsheet)`;
+        syncBtn.classList.add("hidden");
+      }
+    }
+
+    function copyAppsScriptCode() {
+      copyTextToClipboard(APPS_SCRIPT_TEMPLATE, "Kode Google Apps Script berhasil disalin!");
+    }
+
+    function copyGuestLink() {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("mode", "guest");
+        copyTextToClipboard(url.toString(), "Link khusus tamu (?mode=guest) disalin! Tab panitia otomatis tersembunyi.");
+      } catch (e) {
+        copyTextToClipboard("?mode=guest", "Tambahkan ?mode=guest di akhir URL GitHub Pages Anda.");
+      }
+    }
+
+    // =========================================================================
+    // UTILITAS: CLIPBOARD (AMAN UNTUK IFRAME), TOAST, MODAL KONFIRMASI, ESCAPE
+    // =========================================================================
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, 99999);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+
+        if (ok) {
+          showToast(successMsg || "Teks berhasil disalin!", "success");
+        } else {
+          showToast("Gagal menyalin otomatis. Silakan salin manual.", "error");
+        }
+      } catch (err) {
+        console.error("Clipboard error:", err);
+        showToast("Gagal menyalin teks.", "error");
+      }
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+
+      const styles = {
+        success: "bg-epicure-dark text-epicure-cream border-epicure-rose/50",
+        error: "bg-rose-700 text-white border-rose-500",
+        info: "bg-stone-800 text-white border-stone-600"
+      };
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 opacity-0 translate-y-2 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span class="flex-1">${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("opacity-0", "translate-y-2");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      state.confirmCallback = onConfirm;
+
+      const okBtn = document.getElementById("confirm-ok-btn");
+      okBtn.onclick = async () => {
+        const cb = state.confirmCallback;
+        closeConfirmModal();
+        if (cb) await cb();
+      };
+
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      state.confirmCallback = null;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+  </script>
+</body>
+</html>
